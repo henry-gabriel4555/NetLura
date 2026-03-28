@@ -1,0 +1,389 @@
+/* ============================================
+   RESET & VARIÁVEIS
+   ============================================ */
+
+* {
+    margin: 0; /* Remove espaço externo padrão de todos os elementos */
+    padding: 0; /* Remove espaço interno padrão de todos os elementos */
+    box-sizing: border-box; /* Inclui padding e border no tamanho total do elemento */
+}
+
+:root {
+    --netflix-red: #e50914; /* Variável CSS para reutilizar a cor vermelha Netflix em todo o projeto */
+    --netflix-black: #141414; /* Preto profundo usado no background principal */
+    --netflix-light: #f5f5f1; /* Cor clara para textos e elementos que contrastam com fundo escuro */
+    --netflix-dark-gray: #1a1a1a; /* Cinza escuro para criar gradientes sutis */
+    --netflix-gray: #565656; /* Cinza médio para elementos secundários */
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Animação suave reutilizável para transições */
+
+    /* Tema claro */
+    --bg-light: #ffffff;
+    --text-light: #141414;
+    --gray-light: #f0f0f0;
+    --dark-gray-light: #e0e0e0;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+html {
+    scroll-behavior: smooth; /* Faz o scroll da página ser suave em vez de pulante quando clica em links internos */
+}
+
+body {
+    font-family: 'Segoe UI', Trebuchet MS, Arial, sans-serif; /* Define a fonte (fallback: se não tiver Segoe UI, tenta as próximas) */
+    background-color: var(--netflix-black); /* Usa a variável CSS definida em :root */
+    color: var(--netflix-light); /* Define cor padrão do texto */
+    line-height: 1.6; /* Espaço entre linhas de texto para melhor legibilidade */
+    overflow-x: hidden; /* Remove scroll horizontal para evitar conteúdo que ultrapassa a tela */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.light {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+header {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, rgba(0, 0, 0, 0) 100%); /* Degradê que começa opaco no topo e fica transparente */
+    padding: 2rem 4rem; /* Espaço interno: 2rem (topo/baixo), 4rem (esquerda/direita) */
+    position: sticky; /* Fica fixo no topo quando o usuário faz scroll */
+    top: 0; /* Distância do topo quando sticky é ativado */
+    z-index: 100; /* Faz o header ficar acima de outros elementos */
+    backdrop-filter: blur(10px); /* Adiciona efeito de desfoque ao fundo (vidro fosco) */
+    transition: background 0.3s ease;
+}
+
+body.light header {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 10%, rgba(255, 255, 255, 0) 100%);
+}
+
+header::before {
+    content: ''; /* Pseudo-elemento: cria um elemento virtual antes do header */
+    position: absolute; /* Posiciona relativo ao header como referência */
+    left: 0; /* Alinha à esquerda */
+    top: 0; /* Alinha ao topo */
+    width: 100%; /* Ocupa toda largura do header */
+    height: 100%; /* Ocupa toda altura do header */
+    background: linear-gradient(90deg, var(--netflix-red) 0%, transparent 50%); /* Degradê vermelho que desaparece */
+    opacity: 0; /* Inicialmente invisível */
+    pointer-events: none; /* Não interfere com interações do mouse */
+    transition: opacity 0.3s ease; /* Suaviza a mudança de opacidade */
+}
+
+/* ============================================
+   MAIN & LAYOUT
+   ============================================ */
+
+main {
+    min-height: 100vh; /* Altura mínima = tamanho da tela (vh = viewport height) */
+    display: flex; /* Ativa o modelo flexbox para organizar filhos */
+    flex-direction: column; /* Elementos filhos ficam organizados em coluna (de cima para baixo) */
+    align-items: center; /* Centraliza horizontalmente */
+    justify-content: center; /* Centraliza verticamente */
+    padding: 4rem 2rem; /* Espaço interno do main */
+    background: linear-gradient(135deg, var(--netflix-black) 0%, var(--netflix-dark-gray) 100%); /* Degradê diagonal */
+    position: relative; /* Referência para posicionar pseudo-elementos */
+    transition: background 0.3s ease;
+}
+
+body.light main {
+    background: linear-gradient(135deg, var(--bg-light) 0%, var(--gray-light) 100%);
+}
+
+main::before {
+    content: ''; /* Pseudo-elemento decorativo (sem conteúdo real) */
+    position: absolute; /* Liberto do fluxo normal da página */
+    top: -50%; /* Posicionado fora da tela (acima) */
+    right: -10%; /* Um pouco para fora da direita */
+    width: 600px; /* Tamanho fixo */
+    height: 600px; /* Forma um círculo (largura = altura) */
+    background: radial-gradient(circle, rgba(229, 9, 20, 0.15) 0%, transparent 70%); /* Brilho vermelho que desaparece */
+    border-radius: 50%; /* Transforma o quadrado em círculo */
+    pointer-events: none; /* Não bloqueia interações */
+}
+
+main::after {
+    content: ''; /* Pseudo-elemento decorativo */
+    position: absolute; /* Posicionado independentemente */
+    bottom: -50%; /* Localizado abaixo da tela */
+    left: -10%; /* Um pouco para fora da esquerda */
+    width: 500px; /* Tamanho menor que o ::before */
+    height: 500px; /* Proporcional à largura */
+    background: radial-gradient(circle, rgba(229, 9, 20, 0.1) 0%, transparent 70%); /* Brilho mais sutil */
+    border-radius: 50%; /* Transforma em círculo */
+    pointer-events: none; /* Não interfere com cliques */
+}
+
+h1 {
+    font-size: 3rem; /* Tamanho grande (1 rem = tamanho base da fonte) */
+    font-weight: 700; /* Espessura da fonte: 700 = bold */
+    text-align: center; /* Alinha o texto no centro */
+    margin-bottom: 3rem; /* Espaço abaixo do título */
+    letter-spacing: 2px; /* Espaço entre letras para efeito elegante */
+    background: linear-gradient(135deg, var(--netflix-light) 0%, var(--netflix-red) 100%); /* Gradiente que vai de branco para vermelho */
+    -webkit-background-clip: text; /* Corta o background para seguir a forma do texto (prefixo para navegadores Webkit) */
+    -webkit-text-fill-color: transparent; /* Deixa o texto transparente para mostrar o background através dele */
+    background-clip: text; /* Versão padrão do background-clip */
+    text-shadow: 0 2px 10px rgba(229, 9, 20, 0.3); /* Sombra do texto com cor vermelha translúcida */
+}
+
+body.light h1 {
+    background: linear-gradient(135deg, var(--text-light) 0%, var(--netflix-red) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   PROFILES SECTION
+   ============================================ */
+
+section.profiles {
+    display: flex; /* Ativa flexbox */
+    gap: 2rem; /* Espaço entre os itens filhos */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    flex-wrap: wrap; /* Permite quebra de linha se não couber na tela */
+    margin-top: 2rem; /* Espaço acima da seção */
+    position: relative; /* Referência para posicionamento absoluto dos filhos */
+    z-index: 1; /* Fica acima dos efeitos de background decorativos */
+}
+
+/* ============================================
+   PROFILE ARTICLES
+   ============================================ */
+
+article.profile {
+    position: relative; /* Referência para posicionar o ::after pseudo-elemento */
+    cursor: pointer; /* Muda o cursor do mouse para "mão" indicando ser clicável */
+    transition: var(--transition); /* Suaviza mudanças de propriedade */
+}
+
+article.profile:hover {
+    transform: scale(1.05); /* Aumenta o tamanho em 5% quando o mouse passa sobre */
+}
+
+figure {
+    display: flex; /* Ativa flexbox para organizar imagem e legenda */
+    flex-direction: column; /* Coloca a legenda embaixo da imagem */
+    align-items: center; /* Centraliza horizontalmente */
+    gap: 1rem; /* Espaço entre imagem e legenda */
+    transition: var(--transition); /* Anima mudanças suavemente */
+}
+
+figure img {
+    width: 150px; /* Largura fixa */
+    height: 150px; /* Altura fixa (quadrado) */
+    border-radius: 12px; /* Cantos arredondados */
+    object-fit: cover; /* Recorta a imagem para preencher o espaço sem distorcer */
+    border: 3px solid transparent; /* Borda invisível que será ativada no hover */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra para criar profundidade */
+    transition: var(--transition); /* Suaviza mudanças */
+}
+
+article.profile:hover figure img {
+    border-color: var(--netflix-red); /* Muda a borda para vermelha */
+    box-shadow: 0 15px 50px rgba(229, 9, 20, 0.4); /* Intensifica a sombra com cor vermelha */
+    transform: translateY(-8px); /* Move a imagem 8px para cima */
+}
+
+/* Efeito de brilho ao passar o mouse */
+article.profile::after {
+    content: ''; /* Pseudo-elemento decorativo invisível por padrão */
+    position: absolute; /* Posiciona sobre a imagem */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    width: 150px; /* Mesmo tamanho da imagem */
+    height: 150px; /* Mesmo tamanho da imagem */
+    border-radius: 12px; /* Cantos arredondados iguais à imagem */
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), transparent); /* Brilho sutil no canto */
+    opacity: 0; /* Inicialmente invisível */
+    transition: opacity 0.3s ease; /* Suaviza o aparecimento */
+}
+
+article.profile:hover::after {
+    opacity: 1; /* Torna o brilho visível ao passar o mouse */
+}
+
+figcaption {
+    font-size: 1.2rem; /* Tamanho da legenda */
+    font-weight: 600; /* Negrito moderado */
+    text-align: center; /* Centraliza o texto */
+    color: var(--netflix-light); /* Cor clara padrão */
+    letter-spacing: 0.5px; /* Espaço entre letras sutil */
+    transition: var(--transition); /* Irá animar as mudanças ao passar o mouse */
+}
+
+body.light figcaption {
+    color: var(--text-light);
+}
+
+article.profile:hover figcaption {
+    color: var(--netflix-red); /* Muda cor para vermelha */
+    font-size: 1.3rem; /* Aumenta o tamanho levemente */
+    text-shadow: 0 0 20px rgba(229, 9, 20, 0.5); /* Adiciona brilho vermelho ao texto */
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) { /* Aplica para telas de tablet e menores (até 768px de largura) */
+    h1 {
+        font-size: 2rem; /* Reduz tamanho do título para caber melhor em telas pequenas */
+    }
+
+    section.profiles {
+        gap: 1.5rem; /* Reduz espaço entre perfis */
+        padding: 0 1rem; /* Adiciona espaço lateral */
+    }
+
+    figure img {
+        width: 120px; /* Reduz tamanho das imagens de perfil */
+        height: 120px;
+    }
+
+    article.profile::after {
+        width: 120px; /* Ajusta brilho ao novo tamanho */
+        height: 120px;
+    }
+
+    header {
+        padding: 1.5rem 2rem; /* Reduz padding */
+    }
+
+    main {
+        padding: 2rem 1rem; /* Menos padding em telas pequenas */
+    }
+}
+
+@media (max-width: 480px) { /* Aplica para smartphones (até 480px de largura) */
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    section.profiles {
+        gap: 1rem; /* Espaço ainda menor entre perfis */
+    }
+
+    figure img {
+        width: 100px; /* Tamanho compacto para mobilidade */
+        height: 100px;
+    }
+
+    article.profile::after {
+        width: 100px; /* Ajusta efeito decorativo */
+        height: 100px;
+    }
+
+    figcaption {
+        font-size: 1rem; /* Reduz texto em extremo */
+    }
+
+    main::before,
+    main::after {
+        display: none; /* Remove efeitos decorativos grandes que não cabem em mobile */
+    }
+}
+
+/* ============================================
+   ANIMAÇÕES
+   ============================================ */
+
+@keyframes fadeIn { /* Define animação de aparecer com movimento */
+    from {
+        opacity: 0; /* Começa invisível */
+        transform: translateY(20px); /* Começa 20px mais abaixo */
+    }
+    to {
+        opacity: 1; /* Fica totalmente visível */
+        transform: translateY(0); /* Volta à posição original */
+    }
+}
+
+@keyframes glowPulse { /* Animação de pulsação para criar efeito de brilho */
+    0%, 100% { /* Em 0% e 100% (início e fim) */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra normal */
+    }
+    50% { /* No meio da animação */
+        box-shadow: 0 15px 50px rgba(229, 9, 20, 0.3); /* Sombra mais intensa e vermelha */
+    }
+}
+
+article.profile {
+    animation: fadeIn 0.6s ease-out forwards; /* Aplica animação de aparecer com duração de 0.6s */
+}
+
+article.profile:nth-child(1) {
+    animation-delay: 0.1s; /* Primeiro perfil começa a animar 0.1s depois do carregamento */
+}
+
+article.profile:nth-child(2) {
+    animation-delay: 0.2s; /* Segundo perfil começa 0.2s depois (efeito em cascata) */
+}
+
+h1 {
+    animation: fadeIn 0.8s ease-out; /* Título aparece em 0.8s */
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) { /* Para usuários que desativam animações no SO por sensibilidade */
+    * {
+        animation-duration: 0.01ms !important; /* Desativa praticamente todas as animações */
+        animation-iteration-count: 1 !important; /* Remove repetição de animações */
+        transition-duration: 0.01ms !important; /* Desativa transições suaves */
+        scroll-behavior: auto !important; /* Volta scroll para o normal pulante */
+    }
+}
+
+/* Focus states para acessibilidade */
+figure img:focus, /* Quando imagem recebe foco via teclado */
+article.profile:focus-visible { /* Quando perfil é focado e é visível (navegação por teclado) */
+    outline: 3px solid var(--netflix-red); /* Borda vermelha clara para indicar foco */
+    outline-offset: 4px; /* Espaço entre elemento e outline */
+}
+
+/* ============================================
+   THEME TOGGLE BUTTON
+   ============================================ */
+
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+body.light #theme-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+#theme-icon {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover #theme-icon {
+    transform: scale(1.1);
+}
